@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html class="dark overflow-x-hidden" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Portfolio Florensyana</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5e19e6",
+                        "primary-light": "#7c3aed",
+                        "primary-dark": "#4c14b8",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0a0f",
+                        "surface-dark": "#1a1625",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "3xl": "2rem", "full": "9999px"},
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'slide-up': 'slide-up 0.5s ease-out',
+                        'slide-down': 'slide-down 0.5s ease-out',
+                        'fade-in': 'fade-in 0.8s ease-out',
+                        'gradient': 'gradient 8s ease infinite',
+                        'shimmer': 'shimmer 2s infinite linear',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.7 },
+                        },
+                        'slide-up': {
+                            '0%': { transform: 'translateY(20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        'slide-down': {
+                            '0%': { transform: 'translateY(-20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        'fade-in': {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        'gradient': {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        'shimmer': {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' },
+                        },
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden !important;
+            position: relative;
+        }
+
+        /* Custom Styles */
+        .glass-nav {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(26, 22, 37, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #5e19e6 50%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .bg-gradient {
+            background: linear-gradient(-45deg, #5e19e6, #7c3aed, #9333ea, #5e19e6);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .hero-glow {
+            max-width: 100vw;
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(94,25,230,0.25) 0%, rgba(19,17,24,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px -15px rgba(94, 25, 230, 0.4);
+            border-color: rgba(94, 25, 230, 0.3);
+        }
+        
+        .skill-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #5e19e6, #7c3aed);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .mobile-stack {
+                flex-direction: column !important;
+            }
+            
+            .mobile-center {
+                text-align: center !important;
+                justify-content: center !important;
+            }
+            
+            .mobile-padding {
+                padding: 1.5rem !important;
+            }
+            
+            .mobile-full {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            .mobile-margin {
+                margin: 0.5rem 0 !important;
+            }
+            
+            /* Fix overflow issues on mobile */
+            .overflow-x-hidden-mobile {
+                overflow-x: hidden !important;
+            }
+            
+            .max-w-full-mobile {
+                max-width: 100vw !important;
+            }
+        }
+        
+        /* Touch-friendly buttons */
+        button, a.button-like {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 22, 37, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #5e19e6, #7c3aed);
+            border-radius: 5px;
+        }
+        
+        /* Progress indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #5e19e6, #7c3aed);
+            transform-origin: 0%;
+            z-index: 1000;
+        }
+        
+        /* Particle effect */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(94, 25, 230, 0.1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        body, html {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+     
+        .relative.overflow-hidden {
+            overflow: hidden !important;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+        }
+        
+
+        .hero-container {
+            max-width: 100vw;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display antialiased overflow-x-hidden w-full">
+    <div class="progress-indicator" id="progressBar"></div>
+    
+    <div id="particles"></div>
+    
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300 w-full" id="navbar">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex items-center justify-between h-16 md:h-20 w-full">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-xl font-bold tracking-tight">Floren<span class="text-gradient font-extrabold">Syana</span></h2>
+                </div>
+                
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium text-white hover:text-primary transition-colors relative group" href="#home">
+                        <span>Beranda</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group" href="#about">
+                        <span>Tentang Saya</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group" href="#portfolio">
+                        <span>Portofolio</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group" href="#experience">
+                        <span>Pengalaman</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group" href="#contact">
+                        <span>Kontak</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </nav>
+                
+                <div class="hidden md:flex">
+                    <a class="bg-gradient hover:shadow-[0_0_30px_rgba(94,25,230,0.5)] text-white text-sm font-bold py-2.5 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg" href="#contact">
+                        Hubungi Saya
+                    </a>
+                </div>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 text-slate-400 hover:text-white rounded-lg bg-white/5">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+            
+        
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-6 animate-slide-down w-full">
+                <div class="flex flex-col space-y-4 w-full">
+                    <a class="text-base font-medium text-white hover:text-primary transition-colors py-3 border-b border-white/10 w-full" href="#home">
+                        Beranda
+                    </a>
+                    <a class="text-base font-medium text-slate-400 hover:text-white transition-colors py-3 border-b border-white/10 w-full" href="#about">
+                        Tentang Saya
+                    </a>
+                    <a class="text-base font-medium text-slate-400 hover:text-white transition-colors py-3 border-b border-white/10 w-full" href="#portfolio">
+                        Portofolio
+                    </a>
+                    <a class="text-base font-medium text-slate-400 hover:text-white transition-colors py-3 border-b border-white/10 w-full" href="#experience">
+                        Pengalaman
+                    </a>
+                    <a class="text-base font-medium text-slate-400 hover:text-white transition-colors py-3 border-b border-white/10 w-full" href="#contact">
+                        Kontak
+                    </a>
+                    <a class="bg-gradient text-white text-base font-bold py-3 px-4 rounded-lg transition-all duration-300 mt-4 text-center w-full" href="#contact">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-16 md:pt-20 w-full overflow-x-hidden">
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8 py-8 md:py-12 w-full hero-container" id="home">
+            <!-- Background Glow Effects -->
+       <div class="hero-glow w-[300px] h-[300px] md:w-[600px] md:h-[600px]"></div>
+       <div class="hero-glow hidden md:block" style="top: 20%; left: 80%; width: 400px; height: 400px; opacity: 0.5;"></div>
+       <div class="hero-glow hidden md:block" style="top: 80%; left: 20%; width: 300px; height: 300px; opacity: 0.3;"></div>
+            
+
+            <div class="w-full max-w-[1400px] grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center relative z-10 mx-auto">
+              
+                <div class="flex flex-col gap-4 md:gap-6 order-2 lg:order-1 text-center lg:text-left animate-fade-in w-full">
+                    <div class="inline-flex items-center justify-center lg:justify-start gap-2 text-primary font-bold tracking-wide uppercase text-xs sm:text-sm mb-2">
+                        <span class="w-6 md:w-8 h-[2px] bg-gradient-to-r from-primary to-primary-light rounded-full"></span>
+                        Halo, saya
+                    </div>
+                    
+                    <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.1] tracking-tight w-full">
+                        <span class="text-white">Floren</span><span class="text-gradient">Syana</span>
+                    </h1>
+                    
+                    <div class="inline-flex items-center px-3 py-1 md:px-4 md:py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase bg-gradient/20 text-primary border border-primary/30 self-center lg:self-start animate-pulse w-fit">
+                        Administrative Assistant (Web & Digital Support)
+                    </div>
+                    
+                    <p class="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light mt-4 w-full">
+    Mengelola dan memperbarui <span class="text-white font-semibold">media komunikasi internal</span> untuk mendukung
+    <span class="text-white font-semibold">penyampaian informasi</span> serta
+    <span class="text-white font-semibold">koordinasi operasional</span> 
+
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 mt-6 md:mt-8 justify-center lg:justify-start w-full sm:w-auto">
+    
+    <a class="group bg-gradient hover:shadow-[0_0_30px_rgba(94,25,230,0.5)] text-white h-12 px-6 md:px-8 rounded-full font-bold flex items-center justify-center gap-2 transition-all duration-300 transform hover:scale-105 shadow-lg w-full sm:w-auto" href="#portfolio">
+        <span class="text-sm md:text-base">Lihat Karya</span>
+        <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+    </a>
+    
+    <a href="CV.pdf" target="_blank" class="group glass-card text-white h-12 px-6 md:px-8 rounded-full font-bold flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/5 hover:border-primary/30 w-full sm:w-auto box-border">
+        <span class="text-sm md:text-base">Unduh CV</span>
+        <span class="material-symbols-outlined text-[20px] group-hover:translate-y-1 transition-transform">download</span>
+    </a>
+
+</div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end relative w-full">
+                    <div class="relative w-full max-w-[280px] xs:max-w-[320px] sm:max-w-[400px] md:max-w-[500px] aspect-square lg:aspect-[4/5] mx-auto lg:mx-0">
+                        <!-- Glow effect behind image -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent rounded-3xl transform rotate-3 scale-95 blur-xl opacity-50"></div>
+                        
+                        <!-- Main Image Container -->
+                        <div class="absolute inset-0 rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-surface-dark group card-hover w-full">
+                            
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style='background-image: url("foto iren (1).jpg");'></div>
+                            
+                            <!-- Floating card overlay -->
+                            <div class="absolute bottom-6 left-6 right-6 p-4 bg-black/70 backdrop-blur-md border border-white/10 rounded-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500 w-[calc(100%-3rem)]">
+                                <div class="flex items-center gap-4 w-full">
+                                    <div class="size-10 rounded-full bg-gradient flex items-center justify-center text-white shrink-0">
+                                        <span class="material-symbols-outlined text-lg">design_services</span>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-white text-sm font-bold truncate">Florensyana</p>
+                                        <p class="text-xs text-slate-300 truncate">Administrative Assistant (Web & Digital Support)</p>
+                                    </div>
+                                    <div class="ml-auto shrink-0">
+                                        <span class="material-symbols-outlined text-white/50">arrow_outward</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating decorative elements -->
+                        <div class="absolute -top-4 -right-4 md:-top-6 md:-right-6 size-16 md:size-24 glass-card rounded-2xl flex items-center justify-center shadow-xl animate-float hidden sm:flex" style="animation-delay: 0.5s;">
+                            <span class="material-symbols-outlined text-2xl md:text-4xl text-primary">code</span>
+                        </div>
+                        
+                        <div class="absolute top-1/2 -left-6 size-12 glass-card rounded-full flex items-center justify-center shadow-lg hidden lg:flex animate-float" style="animation-delay: 1s;">
+                            <span class="material-symbols-outlined text-xl text-white">palette</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:flex flex-col items-center gap-2 opacity-70">
+                <span class="text-xs text-slate-400 uppercase tracking-widest">Scroll</span>
+                <span class="material-symbols-outlined text-slate-400">keyboard_arrow_down</span>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section class="py-16 md:py-24 relative overflow-hidden w-full" id="about">
+            <!-- Background pattern -->
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(94, 25, 230, 0.2) 1px, transparent 0); background-size: 40px 40px;"></div>
+            </div>
+            
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 md:gap-16 items-center w-full">
+                    <!-- Image with effects -->
+                    <div class="relative group mobile-center w-full">
+                        <div class="relative w-full max-w-md mx-auto">
+                            <!-- Glow border effect -->
+                            <div class="absolute -inset-4 bg-gradient-to-r from-primary to-purple-600 rounded-3xl opacity-30 blur-xl transition duration-1000 group-hover:opacity-50"></div>
+                            
+                            <!-- Main image -->
+                            <div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl card-hover">
+                                <img alt="Profile Photo" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500" src="foto-iren.png"/>
+                            </div>
+                            
+                        </div>  
+                    </div>
+                    
+                    <!-- Text content -->
+                    <div class="flex flex-col gap-6 md:gap-8 w-full">
+                        <div class="w-full">
+                      <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-3">Tentang Saya</h2>
+<h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 w-full">
+   Administrasi dan <span class="text-gradient">Pengembangan Digital</span>
+</h3>
+
+                            <p class="text-slate-300 text-lg leading-relaxed mb-6 w-full">
+                                Saya adalah siswa SMK jurusan Teknologi Informasi yang memiliki pengalaman dalam bidang administrasi serta ketertarikan dalam pengembangan website. Saya terbiasa mengelola data secara digital menggunakan Microsoft Office dan Google Workspace, serta memiliki dasar dalam HTML, CSS, dan JavaScript untuk membangun tampilan website sederhana. Selain itu, saya aktif dalam organisasi dan kegiatan sekolah, sehingga terbiasa bekerja secara terorganisir, komunikatif, dan kolaboratif. Saya mampu bekerja secara mandiri maupun dalam tim serta cepat beradaptasi dalam mempelajari hal baru.
+                            </p>
+                        </div>
+                        
+                        <!-- Skills -->
+            <div class="w-full">
+    <h4 class="text-white font-bold text-xl mb-4">Keahlian Utama</h4>
+    <div class="flex flex-wrap gap-2 w-full">
+        <span class="px-3 py-1.5 rounded-full bg-teal-500/20 text-white text-sm">HTML</span>
+        <span class="px-3 py-1.5 rounded-full bg-pink-500/20 text-white text-sm">CSS</span>
+        <span class="px-3 py-1.5 rounded-full bg-orange-500/20 text-white text-sm">JAVASCRIPT</span>
+        <span class="px-3 py-1.5 rounded-full bg-purple-500/20 text-white text-sm">CANVA</span>
+        <span class="px-3 py-1.5 rounded-full bg-blue-500/20 text-white text-sm">CAPCUT</span>
+        <span class="px-3 py-1.5 rounded-full bg-cyan-500/20 text-white text-sm">GOOGLE WORKSPACE</span>
+        <span class="px-3 py-1.5 rounded-full bg-green-500/20 text-white text-sm">WORD</span>
+        <span class="px-3 py-1.5 rounded-full bg-yellow-500/20 text-white text-sm">EXCEL</span>
+        <span class="px-3 py-1.5 rounded-full bg-teal-500/20 text-white text-sm">POWERPOINT</span>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Portfolio Section -->
+        <section class="py-16 md:py-24 relative bg-surface-dark/30 w-full" id="portfolio">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 w-full">
+    <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-3">
+        Portofolio
+    </h2>
+    <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 w-full">
+        Beberapa <span class="text-gradient">Karya</span> Saya
+    </h3>
+    <p class="text-slate-300 text-lg w-full">
+        Kumpulan hasil pekerjaan dan proyek yang saya kerjakan selama proses belajar, 
+        sebagai bentuk pengalaman dan pengembangan skill.
+    </p>
+</div>
+
+                <!-- Portfolio Filter -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10 md:mb-14 w-full">
+                    <button class="px-4 py-2 rounded-full bg-gradient text-white text-sm font-medium transition-all hover:shadow-[0_0_15px_rgba(94,25,230,0.3)] active:scale-95" data-filter="all">Semua</button>
+                    <button class="px-4 py-2 rounded-full glass-card text-slate-300 hover:text-white text-sm font-medium transition-all hover:bg-white/5 active:scale-95" data-filter="web">Web Development</button>
+                    <button class="px-4 py-2 rounded-full glass-card text-slate-300 hover:text-white text-sm font-medium transition-all hover:bg-white/5 active:scale-95" data-filter="uiux">UI/UX Design</button>
+                </div>
+                
+                <!-- Portfolio Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full">
+                    <!-- Project 1 -->
+                    <div class="group relative glass-card rounded-2xl overflow-hidden card-hover w-full" data-category="web">
+                        <div class="aspect-[4/3] overflow-hidden relative w-full">
+                            <img alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="web noesantara.png"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="space-y-3 w-full">
+                                    <!-- Optional buttons -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 w-full">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">Web Development</span>
+                          <h4 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors w-full">
+    Web Noesantara
+</h4>
+<p class="text-slate-300 text-sm mb-4 w-full">
+    Proyek website yang dikembangkan untuk keperluan <span class="text-white font-medium">lomba</span> dengan tema 
+    <span class="text-white font-medium">Nusantara</span>, menampilkan konsep digital yang mengangkat keberagaman budaya Indonesia 
+    melalui desain antarmuka modern dan fungsional.
+</p>
+
+                            <div class="flex flex-wrap gap-2 w-full">
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">Php</span>
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">Tailwind</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="group relative glass-card rounded-2xl overflow-hidden card-hover w-full" data-category="web">
+                        <div class="aspect-[4/3] overflow-hidden relative w-full">
+                            <img alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="slicing web happpy5.png"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="space-y-3 w-full">
+                                    <!-- Optional buttons -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 w-full">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">WEB DEVELOPMENT</span>
+                            <h4 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors w-full">Finance App Redesign</h4>
+                            <p class="text-slate-300 text-sm mb-4 w-full">
+    Proyek slicing website menggunakan <span class="text-white font-medium">React.js</span> sebagai bagian dari 
+    <span class="text-white font-medium">seleksi intern di PT Happy5</span>, 
+    untuk menerapkan desain UI/UX ke dalam tampilan website yang rapi dan responsif.
+</p>
+
+                            <div class="flex flex-wrap gap-2 w-full">
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">ReactJS</span>
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">Tailwind</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="group relative glass-card rounded-2xl overflow-hidden card-hover w-full" data-category="uiux">
+                        <div class="aspect-[4/3] overflow-hidden relative w-full">
+                            <img alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="tsyhealthy.png"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="space-y-3 w-full">
+                                    <!-- Optional buttons -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 w-full">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">UI/UX</span>
+                            <h4 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors w-full">Tsyhealthy</h4>
+                       <p class="text-slate-300 text-sm mb-4 w-full">
+    Aplikasi <span class="text-white font-medium">Tsyhealthy</span> yang dirancang sebagai bagian dari 
+    <span class="text-white font-medium">lomba bertema kesehatan mental</span>, 
+    dengan fokus pada desain UI yang sederhana, nyaman, dan mendukung pengalaman pengguna.
+</p>
+
+                            <div class="flex flex-wrap gap-2 w-full">
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4-->
+                    <div class="group relative glass-card rounded-2xl overflow-hidden card-hover w-full" data-category="web">
+                        <div class="aspect-[4/3] overflow-hidden relative w-full">
+                            <img alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="web kuliner.png"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="space-y-3 w-full">
+                                    <!-- Optional buttons -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 w-full">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">WEB DEVELOPMENT</span>
+                            <h4 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors w-full">Culinary Website</h4>
+                      <p class="text-slate-300 text-sm mb-4 w-full">
+    Proyek <span class="text-white font-medium">Culinary Website</span> ini dibuat untuk latihan belajar 
+    <span class="text-white font-medium">HTML & CSS</span>, 
+    dengan tujuan membuat tampilan sederhana, rapi, dan mudah dipahami.
+</p>
+
+
+                            <div class="flex flex-wrap gap-2 w-full">
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">HTML</span>
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">CSS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                      <!-- Project 5-->
+                    <div class="group relative glass-card rounded-2xl overflow-hidden card-hover w-full" data-category="uiux">
+                        <div class="aspect-[4/3] overflow-hidden relative w-full">
+                            <img alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="lifly.png"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="space-y-3 w-full">
+                                    <!-- Optional buttons -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 w-full">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">UI/UX</span>
+                            <h4 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors w-full">Lifly AI</h4>
+                      <p class="text-slate-300 text-sm mb-4 w-full">
+    <span class="text-white font-medium">Lifly</span> adalah proyek AI untuk membantu merencanakan kesehatan, 
+    dibuat untuk keperluan <span class="text-white font-medium">lomba</span>. 
+    Fokus pada desain UI/UX yang sederhana dan mudah digunakan, agar pengguna dapat berinteraksi dengan AI dengan nyaman.
+</p>
+
+
+
+                            <div class="flex flex-wrap gap-2 w-full">
+                                <span class="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section class="py-16 md:py-24 relative overflow-hidden w-full" id="experience">
+    <!-- Background gradient -->
+    <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] pointer-events-none opacity-30"></div>
+    
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full timeline-container">
+        <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 w-full">
+            <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-3">Pengalaman</h2>
+            <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 w-full">Lomba & <span class="text-gradient">Pelatihan</span></h3>
+            <p class="text-slate-300 text-lg w-full">
+                Jejak langkah dalam mengasah keahlian teknis dan kepemimpinan melalui berbagai kompetisi bergengsi dan pelatihan profesional.
+            </p>
+        </div>
+        
+        <!-- Modern Timeline -->
+        <div class="relative max-w-6xl mx-auto w-full">
+            <!-- Center timeline line -->
+            <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary-light to-transparent"></div>
+            
+            <!-- Timeline items -->
+            <div class="space-y-16 md:space-y-20 w-full">
+                <!-- Item 1 -->
+                <div class="relative group w-full">
+                    <div class="flex flex-col md:flex-row items-start w-full">
+                        <!-- Left side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pr-16 md:justify-end w-full">
+                            <div class="relative w-full max-w-lg">
+                                <div class="glass-card p-8 rounded-3xl card-hover transform transition-all duration-500 group-hover:shadow-[0_20px_50px_-15px_rgba(94,25,230,0.3)] w-full">
+                                    <div class="flex items-center justify-between mb-4 w-full">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-gradient flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-white text-lg">trophy</span>
+                                            </div>
+                                            <span class="text-sm font-bold text-white">2024</span>
+                                        </div>
+                                        <span class="px-4 py-1.5 text-xs font-bold text-primary bg-primary/10 rounded-full border border-primary/20">
+                                            Juara 3
+                                        </span>
+                                    </div>
+                                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">I/O Festival 2024</h4>
+                                    <p class="text-sm text-slate-400 mb-4">Web Development</p>
+                                    <p class="text-slate-300 mb-6 w-full">
+                                        I/O Fest adalah kompetisi pengembangan web yang mencakup desain,
+pemrograman, dan implementasi aplikasi web. Lomba ini diikuti oleh pelajar
+dan profesional dari berbagai daerah, bertujuan meningkatkan keterampilan
+dan kreativitas di bidang web development
+                                    </p>
+                                </div>
+                                <!-- Connector line to center -->
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-l from-primary to-transparent"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Center timeline dot -->
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 md:top-1/2 md:-translate-y-1/2 z-10">
+                            <div class="w-16 h-16 rounded-full bg-gradient flex items-center justify-center shadow-2xl border-4 border-background-dark transform group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-symbols-outlined text-white text-xl">trophy</span>
+                            </div>
+                            <!-- Year label for mobile -->
+                            <div class="md:hidden absolute left-20 top-1/2 -translate-y-1/2">
+                                <div class="px-3 py-1 bg-primary/20 rounded-full">
+                                    <span class="text-xs font-bold text-white">2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Mobile & Desktop) -->
+                        <div class="md:hidden w-full mt-8 md:mt-0 md:w-1/2 md:pl-16">
+                            <div class="glass-card p-8 rounded-3xl card-hover w-full">
+                                <div class="flex items-center justify-between mb-4 w-full">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-white text-lg">trophy</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-white">2024</span>
+                                    </div>
+                                    <span class="px-4 py-1.5 text-xs font-bold text-primary bg-primary/10 rounded-full border border-primary/20">
+                                        Juara 3
+                                    </span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">I/O Festival 2024</h4>
+                                <p class="text-sm text-slate-400 mb-4">Web Development</p>
+                                <p class="text-slate-300 mb-6 w-full">
+                                    I/O Fest adalah kompetisi pengembangan web yang mencakup desain,
+pemrograman, dan implementasi aplikasi web. Lomba ini diikuti oleh pelajar
+dan profesional dari berbagai daerah, bertujuan meningkatkan keterampilan
+dan kreativitas di bidang web development
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pl-16">
+                            <!-- Empty space for item 1 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="relative group w-full">
+                    <div class="flex flex-col md:flex-row items-start w-full">
+                        <!-- Left side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pr-16 md:justify-end">
+                            <!-- Empty space for item 2 -->
+                        </div>
+                        
+                        <!-- Center timeline dot -->
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 md:top-1/2 md:-translate-y-1/2 z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center shadow-2xl border-4 border-background-dark transform group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-symbols-outlined text-white text-xl">verified</span>
+                            </div>
+                            <!-- Year label for mobile -->
+                        <div class="md:hidden absolute left-20 top-1/2 -translate-y-1/2">
+    <div class="px-3 py-1 bg-primary/20 rounded-full flex items-center justify-center">
+        <span class="text-xs font-bold text-white">2023 - 2024</span>
+    </div>
+</div>
+                        </div>
+                        
+                        <!-- Right side (Mobile & Desktop) -->
+                        <div class="w-full mt-8 md:mt-0 md:w-1/2 md:pl-16">
+                            <div class="glass-card p-8 rounded-3xl card-hover w-full">
+                                <div class="flex items-center justify-between mb-4 w-full">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-white text-lg">verified</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-white">2023 - 2024</span>
+                                    </div>
+                                    <span class="px-4 py-1.5 text-xs font-bold text-slate-300 bg-white/5 rounded-full border border-white/10 group-hover:text-white transition-colors">
+                                        Organisasi
+                                    </span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">Pengurus OSIS</h4>
+                                <p class="text-sm text-slate-400 mb-4">Sebagai wakil ketua Seksi bidang 5</p>
+                                <p class="text-slate-300 mb-6 w-full">
+                                    Saya aktif berkontribusi dalam event sekolah dengan merancang teknis
+perlombaan, mengoordinasi tim untuk kerja sama efektif, membangun suasana
+kerja positif, dan membina generasi baru di OSIS
+                                </p>
+                                <!-- Connector line to center -->
+                                <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-r from-primary to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="relative group w-full">
+                    <div class="flex flex-col md:flex-row items-start w-full">
+                        <!-- Left side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pr-16 md:justify-end w-full">
+                            <div class="relative w-full max-w-lg">
+                                <div class="glass-card p-8 rounded-3xl card-hover transform transition-all duration-500 group-hover:shadow-[0_20px_50px_-15px_rgba(94,25,230,0.3)] w-full">
+                                    <div class="flex items-center justify-between mb-4 w-full">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-white text-lg">code_blocks</span>
+                                            </div>
+                                            <span class="text-sm font-bold text-white">2023</span>
+                                        </div>
+                                        <span class="px-4 py-1.5 text-xs font-bold text-slate-300 bg-white/5 rounded-full border border-white/10 group-hover:text-white transition-colors">
+                                            Organisasi
+                                        </span>
+                                    </div>
+                                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">Kursus Festival Management</h4>
+                                    <p class="text-sm text-slate-400 mb-4">Panitia Inti dalam event besar disekolah</p>
+                                    <p class="text-slate-300 mb-6 w-full">
+                                        Berhasil menyelesaikan kursus Festival Management dan, bersama tim Indofringe,
+sukses menyelenggarakan festival dengan koordinasi berbagai aspek acara
+untuk memastikan pelaksanaan yang lancar dan berkesan.
+                                    </p>
+                                </div>
+                                <!-- Connector line to center -->
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-l from-primary to-transparent"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Center timeline dot -->
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 md:top-1/2 md:-translate-y-1/2 z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center shadow-2xl border-4 border-background-dark transform group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-symbols-outlined text-white text-xl">code_blocks</span>
+                            </div>
+                            <!-- Year label for mobile -->
+                            <div class="md:hidden absolute left-20 top-1/2 -translate-y-1/2">
+                                <div class="px-3 py-1 bg-primary/20 rounded-full">
+                                    <span class="text-xs font-bold text-white">2023</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Mobile & Desktop) -->
+                        <div class="md:hidden w-full mt-8 md:mt-0 md:w-1/2 md:pl-16">
+                            <div class="glass-card p-8 rounded-3xl card-hover w-full">
+                                <div class="flex items-center justify-between mb-4 w-full">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-white text-lg">code_blocks</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-white">2023</span>
+                                    </div>
+                                    <span class="px-4 py-1.5 text-xs font-bold text-slate-300 bg-white/5 rounded-full border border-white/10 group-hover:text-white transition-colors">
+                                        Organisasi
+                                    </span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">Kursus Festival Management</h4>
+                                <p class="text-sm text-slate-400 mb-4">Panitia Inti dalam event besar disekolah</p>
+                                <p class="text-slate-300 mb-6 w-full">
+                                   Berhasil menyelesaikan kursus Festival Management dan, bersama tim Indofringe,
+sukses menyelenggarakan festival dengan koordinasi berbagai aspek acara
+untuk memastikan pelaksanaan yang lancar dan berkesan.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pl-16">
+                            <!-- Empty space for item 3 -->
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Item 4 -->
+                <div class="relative group w-full">
+                    <div class="flex flex-col md:flex-row items-start w-full">
+                        <!-- Left side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pr-16 md:justify-end">
+                            <!-- Empty space for item 2 -->
+                        </div>
+                        
+                        <!-- Center timeline dot -->
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 md:top-1/2 md:-translate-y-1/2 z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center shadow-2xl border-4 border-background-dark transform group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-symbols-outlined text-white text-xl">verified</span>
+                            </div>
+                            <!-- Year label for mobile -->
+                            <div class="md:hidden absolute left-20 top-1/2 -translate-y-1/2">
+                                <div class="px-3 py-1 bg-primary/20 rounded-full">
+                                    <span class="text-xs font-bold text-white">2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Mobile & Desktop) -->
+                        <div class="w-full mt-8 md:mt-0 md:w-1/2 md:pl-16">
+                            <div class="glass-card p-8 rounded-3xl card-hover w-full">
+                                <div class="flex items-center justify-between mb-4 w-full">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-white text-lg">verified</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-white">2024</span>
+                                    </div>
+                                    <span class="px-4 py-1.5 text-xs font-bold text-slate-300 bg-white/5 rounded-full border border-white/10 group-hover:text-white transition-colors">
+                                        Sertifikasi
+                                    </span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">Ujian Sertifikasi Microsoft sc-900</h4>
+                                <p class="text-sm text-slate-400 mb-4">Peserta ujian sertifikasi microsoft sc-900</p>
+                                <p class="text-slate-300 mb-6 w-full">
+                                    Berhasil lolos ujian sertifikasi Microsoft SC-900, yang memperkuat pemahaman
+tentang keamanan, kepatuhan, dan identitas di lingkungan Microsoft, serta
+kompetensi dalam mengelola layanan keamanan cloud.
+                                </p>
+                                <!-- Connector line to center -->
+                                <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-r from-primary to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="relative group w-full">
+                    <div class="flex flex-col md:flex-row items-start w-full">
+                        <!-- Left side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pr-16 md:justify-end w-full">
+                            <div class="relative w-full max-w-lg">
+                                <div class="glass-card p-8 rounded-3xl card-hover transform transition-all duration-500 group-hover:shadow-[0_20px_50px_-15px_rgba(94,25,230,0.3)] w-full">
+                                    <div class="flex items-center justify-between mb-4 w-full">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-white text-lg">code_blocks</span>
+                                            </div>
+                                            <span class="text-sm font-bold text-white">Saat ini</span>
+                                        </div>
+                                        <span class="px-4 py-1.5 text-xs font-bold text-slate-300 bg-white/5 rounded-full border border-white/10 group-hover:text-white transition-colors">
+                                            Internship
+                                        </span>
+                                    </div>
+                                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">Internship at PT Jala Lintas Media</h4>
+                                    <p class="text-sm text-slate-400 mb-4">Staff Expand Plan</p>
+                                    <p class="text-slate-300 mb-6 w-full">
+                                          Bertanggung jawab dalam filling dan rekap dokumen ekspansi jaringan, input
+data survey FTTH/FTTX/Backbone, pembuatan QR Code ODC & ODP, monitoring
+area RFS melalui spreadsheet, serta mendukung pengajuan DRM.
+                                    </p>
+                                </div>
+                                <!-- Connector line to center -->
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-l from-primary to-transparent"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Center timeline dot -->
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 md:top-1/2 md:-translate-y-1/2 z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center shadow-2xl border-4 border-background-dark transform group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-symbols-outlined text-white text-xl">code_blocks</span>
+                            </div>
+                            <!-- Year label for mobile -->
+                            <div class="md:hidden absolute left-20 top-1/2 -translate-y-1/2">
+                                <div class="px-3 py-1 bg-primary/20 rounded-full">
+                                    <span class="text-xs font-bold text-white">Saat ini</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Mobile & Desktop) -->
+                        <div class="md:hidden w-full mt-8 md:mt-0 md:w-1/2 md:pl-16">
+                            <div class="glass-card p-8 rounded-3xl card-hover w-full">
+                                <div class="flex items-center justify-between mb-4 w-full">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-white text-lg">code_blocks</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-white">Saat ini</span>
+                                    </div>
+                                    <span class="px-4 py-1.5 text-xs font-bold text-slate-300 bg-white/5 rounded-full border border-white/10 group-hover:text-white transition-colors">
+                                        Internship
+                                    </span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors w-full">Internship at PT Jala Lintas Media</h4>
+                                <p class="text-sm text-slate-400 mb-4">Staff Expand Plan</p>
+                                <p class="text-slate-300 mb-6 w-full">
+                                    Bertanggung jawab dalam filling dan rekap dokumen ekspansi jaringan, input
+data survey FTTH/FTTX/Backbone, pembuatan QR Code ODC & ODP, monitoring
+area RFS melalui spreadsheet, serta mendukung pengajuan DRM.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side (Desktop) -->
+                        <div class="hidden md:flex md:w-1/2 md:pl-16">
+                            <!-- Empty space for item 3 -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="py-16 md:py-24 relative bg-surface-dark/50 w-full" id="contact">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 md:gap-16 w-full">
+                    <!-- Contact Info -->
+                    <div class="flex flex-col gap-8 w-full">
+                        <div class="w-full">
+                            <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-3">Hubungi Saya</h2>
+                            <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 w-full">Mari Mulai <span class="text-gradient">Proyek Bersama</span></h3>
+                            <p class="text-slate-300 text-lg mb-8 w-full">
+                                Punya ide proyek atau ingin mendiskusikan visi desain Anda? Jangan ragu untuk menghubungi saya. Saya selalu terbuka untuk peluang baru.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-6 w-full">
+                            <div class="flex items-start gap-4 w-full">
+                                <div class="bg-gradient p-3 rounded-lg">
+                                    <span class="material-symbols-outlined text-white">mail</span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-white font-bold mb-1">Email</h4>
+                                    <a class="text-slate-300 hover:text-primary transition-colors break-words" href="mailto:florensyana805@gmail.com">florensyana805@gmail.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 w-full">
+                                <div class="bg-gradient p-3 rounded-lg">
+                                    <span class="material-symbols-outlined text-white">call</span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-white font-bold mb-1">Telepon</h4>
+                                    <a class="text-slate-300 hover:text-primary transition-colors" href="tel:+6289508078302">+62 895 0807 8302</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 w-full">
+                                <div class="bg-gradient p-3 rounded-lg">
+                                    <span class="material-symbols-outlined text-white">location_on</span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-white font-bold mb-1">Lokasi</h4>
+                                    <p class="text-slate-300 break-words">Jl. Pisangan Baru III, No.28, RT.3/RW.7,
+                                        Pisangan Baru, Matraman, Jakarta Timur,
+                                        DKI Jakarta, 13110
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="mt-6 pt-8 border-t border-white/10 w-full">
+                            <h4 class="text-white font-bold text-xl mb-6">Temukan Saya di Sosial Media</h4>
+                            <div class="flex gap-4 w-full">
+                                <a class="w-12 h-12 rounded-full glass-card hover:bg-gradient flex items-center justify-center text-white transition-all duration-300 transform hover:scale-110" href="https://www.linkedin.com/in/florensyana-%E2%80%8E-4665142b7/">
+                                    <i class="fab fa-linkedin-in text-lg"></i>
+                                </a>
+                                <a class="w-12 h-12 rounded-full glass-card hover:bg-gradient flex items-center justify-center text-white transition-all duration-300 transform hover:scale-110" href="https://github.com/iren1302?tab=overview&from=2025-12-01&to=2025-12-31">
+                                    <i class="fab fa-github text-lg"></i>
+                                </a>
+                               <a
+  class="w-12 h-12 rounded-full glass-card hover:bg-gradient flex items-center justify-center text-white transition-all duration-300 transform hover:scale-110"
+  href="mailto:florensyana805@gmail.com"
+>
+  <i class="fas fa-envelope text-lg"></i>
+</a>
+
+                                <a class="w-12 h-12 rounded-full glass-card hover:bg-gradient flex items-center justify-center text-white transition-all duration-300 transform hover:scale-110" href="https://www.instagram.com/iren.fss/">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="glass-card p-6 md:p-8 rounded-3xl shadow-2xl w-full">
+                        <h3 class="text-2xl font-bold text-white mb-6">Kirim Pesan</h3>
+                        <form class="space-y-6 w-full" id="contactForm">
+                            <div class="grid md:grid-cols-2 gap-6 w-full">
+                                <div class="w-full">
+                                    <label class="block text-sm font-medium text-slate-300 mb-2" for="name">Nama</label>
+                                    <input class="w-full bg-background-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors" id="name" placeholder="Nama Anda" type="text" required/>
+                                </div>
+                                <div class="w-full">
+                                    <label class="block text-sm font-medium text-slate-300 mb-2" for="email">Email</label>
+                                    <input class="w-full bg-background-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors" id="email" placeholder="email@contoh.com" type="email" required/>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full">
+                                <label class="block text-sm font-medium text-slate-300 mb-2" for="subject">Subjek</label>
+                                <input class="w-full bg-background-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors" id="subject" placeholder="Judul pesan" type="text" required/>
+                            </div>
+                            
+                            <div class="w-full">
+                                <label class="block text-sm font-medium text-slate-300 mb-2" for="message">Pesan</label>
+                                <textarea class="w-full bg-background-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors resize-none" id="message" placeholder="Tulis pesan Anda di sini..." rows="5" required></textarea>
+                            </div>
+                            
+                            <button class="w-full bg-gradient hover:shadow-[0_0_30px_rgba(94,25,230,0.5)] text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-[1.02] active:scale-95 shadow-lg" type="submit">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Social Floating Dock (Desktop) -->
+        <div class="fixed left-6 bottom-0 hidden xl:flex flex-col items-center gap-6 z-40 after:content-[''] after:w-[1px] after:h-24 after:bg-gradient-to-b after:from-primary after:to-transparent after:mt-4">
+            <a class="text-slate-400 hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2" href="https://www.linkedin.com/in/florensyana-%E2%80%8E-4665142b7/">
+                <i class="fab fa-linkedin-in text-xl"></i>
+            </a>
+            <a class="text-slate-400 hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2" href="https://github.com/iren1302?tab=overview&from=2025-12-01&to=2025-12-31">
+                <i class="fab fa-github text-xl"></i>
+            </a>
+            <a class="text-slate-400 hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2" href="mailto:florensyana805@gmail.com">
+                <i class="fas fa-envelope text-xl"></i>
+            </a>
+            <a class="text-slate-400 hover:text-primary hover:-translate-y-1 transition-all duration-300 p-2" href="https://www.instagram.com/iren.fss/">
+                <i class="fab fa-instagram text-xl"></i>
+            </a>
+        </div>
+        
+        <!-- Back to top button -->
+        <button id="backToTop" class="fixed right-6 bottom-6 bg-gradient text-white p-3 rounded-full shadow-lg hover:shadow-[0_0_20px_rgba(94,25,230,0.5)] transition-all duration-300 transform hover:scale-110 hidden z-40">
+            <span class="material-symbols-outlined">arrow_upward</span>
+        </button>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-surface-dark border-t border-white/5 py-8 md:py-10 mt-auto relative z-20 w-full">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 w-full">
+            <div class="flex items-center gap-3">
+                <p class="text-white font-bold">Floren<span class="text-gradient">Syana</span></p>
+            </div>
+            
+            <p class="text-slate-400 text-sm text-center">©Copyright - Florensayana</p>
+            
+            <div class="flex items-center gap-6">
+                <a class="text-slate-400 hover:text-white text-sm transition-colors" href="#">Privacy Policy</a>
+                <a class="text-slate-400 hover:text-white text-sm transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- JavaScript -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                // Toggle icon between menu and close
+                const icon = mobileMenuButton.querySelector('.material-symbols-outlined');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.textContent = 'menu';
+                } else {
+                    icon.textContent = 'close';
+                }
+            });
+            
+            // Close menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    const icon = mobileMenuButton.querySelector('.material-symbols-outlined');
+                    icon.textContent = 'menu';
+                });
+            });
+        }
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            // Show/hide back to top button
+            if (backToTopButton) {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('hidden');
+                } else {
+                    backToTopButton.classList.add('hidden');
+                }
+            }
+            
+            // Update progress bar
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar) {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                progressBar.style.transform = `scaleX(${scrolled / 100})`;
+            }
+            
+            // Navbar background on scroll
+            const navbar = document.getElementById('navbar');
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-background-dark/90');
+                } else {
+                    navbar.classList.remove('bg-background-dark/90');
+                }
+            }
+        });
+        
+        // Back to top functionality
+        if (backToTopButton) {
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission ke WhatsApp
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 1. Ambil data dari input
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // 2. Setting Nomor WA kamu (Gunakan format 62, jangan pakai + atau spasi)
+                const phoneNumber = "6289508078302"; // <-- GANTI DENGAN NOMOR WA KAMU
+                
+                // 3. Format Pesan (Gunakan * untuk bold di WA)
+                const fullMessage = `Halo, ada pesan baru dari Portfolio:\n\n` +
+                                  `*Nama:* ${name}\n` +
+                                  `*Email:* ${email}\n` +
+                                  `*Subjek:* ${subject}\n` +
+                                  `*Pesan:* ${message}`;
+                
+                // 4. Encode URL agar karakter seperti spasi dan enter terbaca oleh browser
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(fullMessage)}`;
+                
+                // 5. Eksekusi! Buka tab baru ke WhatsApp
+                window.open(whatsappUrl, '_blank');
+
+                // Optional: Alert sukses & Reset Form
+                alert(`Mengarahkan ke WhatsApp... Terima kasih ${name}!`);
+                contactForm.reset();
+            });
+        }
+        
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll('[data-filter]');
+        const portfolioItems = document.querySelectorAll('[data-category]');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-gradient', 'text-white');
+                    btn.classList.add('glass-card', 'text-slate-300');
+                });
+                
+                this.classList.remove('glass-card', 'text-slate-300');
+                this.classList.add('bg-gradient', 'text-white');
+                
+                // Filter items
+                const filter = this.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            
+            const particleCount = window.innerWidth < 768 ? 15 : 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 100 + 20;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const opacity = Math.random() * 0.1 + 0.05;
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.opacity = opacity;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles
+        createParticles();
+        
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.card-hover');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+    });
+</script>
+</body>
+</html>
